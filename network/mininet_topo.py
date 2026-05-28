@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-"""
-Mô-đun: network/mininet_topo.py
-Mô tả: Khởi tạo topology mạng tuyến tính cho dự án Edge FL QoS.
-       Tích hợp cấu hình IP, nút thắt băng thông và định tuyến tĩnh.
-"""
-
 from mininet.net import Mininet
 from mininet.node import Node
 from mininet.link import TCLink
