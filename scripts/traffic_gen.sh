@@ -32,3 +32,8 @@ echo "=========================================================="
 echo "[!] Đang chạy giả lập trong 60 giây. Mạng R2-R3 sẽ bị nghẽn!"
 echo "[!] Kết quả Throughput/Jitter được ghi vào thư mục data/pcap/"
 echo "=========================================================="
+
+# 3. Luồng TCP Bulk Data (Best Effort - BE)
+# Không dùng -u (tức là chạy TCP mặc định), truyền tải dồn dập để gây nghẽn link 10Mbps
+echo "-> Bơm luồng TCP Bulk (Best Effort) từ H2 sang H4..."
+h2 iperf3 -c 10.0.4.1 -t 60 > data/pcap/h2_tcp_bulk.log &
