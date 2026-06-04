@@ -1,0 +1,15 @@
+# Chỉ định nguồn tải PyTorch bản CPU siêu nhẹ để không bị lỗi Timeout
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Các thư viện Core AI
+torch
+torchvision
+
+# Thư viện xử lý dữ liệu và mạng
+scapy
+pandas
+scikit-learn
+numpy
+
+# Thư viện Federated Learning (Trùm cuối)
+flwr
