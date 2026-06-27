@@ -58,9 +58,11 @@ def run_topology():
     net.build()
     net.start()
 
-    # Apply QoS on R2 (bottleneck link is r2-eth2)
-    info('*** [4.1] Thiết lập QoS bằng tc trên R2 (r2-eth2)\n')
-    r2.cmd('bash -lc "qos_module/tc_qdisc_setup.sh r2-eth2"')
+    info('*** [4.1] Thiết lập các kịch bản mạng trên R2 (r2-eth2)\n')
+    # Thực thi script tạo nghẽn mạng
+    r2.cmd('bash qos_module/create_congestion.sh r2-eth2')
+    # Thực thi script QoS (Kịch bản 2) - Comment lại để test nghẽn mạng (Kịch bản 1) trước
+    # r2.cmd('bash qos_module/tc_qdisc_setup.sh r2-eth2')
     r2.cmd('tc -s qdisc show dev r2-eth2')
 
     info('*** [5] Cấu hình Định tuyến Tĩnh (Static Routing)\n')
